@@ -1,0 +1,90 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Skill Tracker</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+    .form-container {
+      max-width: 400px;
+      margin: 0 auto;
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    input, button {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      box-sizing: border-box;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 30px;
+    }
+    th, td {
+      padding: 10px;
+      border-bottom: 1px solid #ccc;
+      text-align: left;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Student Skill Tracker</h1>
+
+  <div class="form-container">
+    <input type="text" id="studentName" placeholder="Enter student name" />
+    <input type="text" id="studentSkill" placeholder="Enter skill (e.g., Python, Public Speaking)" />
+    <button onclick="addSkill()">Add Skill</button>
+  </div>
+
+  <table id="skillTable">
+    <thead>
+      <tr>
+        <th>Student Name</th>
+        <th>Skill</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- Skill rows will be added here -->
+    </tbody>
+  </table>
+
+  <script>
+    function addSkill() {
+      const name = document.getElementById('studentName').value.trim();
+      const skill = document.getElementById('studentSkill').value.trim();
+
+      if (name === '' || skill === '') {
+        alert('Please enter both name and skill!');
+        return;
+      }
+
+      const table = document.getElementById('skillTable').getElementsByTagName('tbody')[0];
+      const newRow = table.insertRow();
+
+      const nameCell = newRow.insertCell(0);
+      const skillCell = newRow.insertCell(1);
+
+      nameCell.innerText = name;
+      skillCell.innerText = skill;
+
+      // Clear the input fields
+      document.getElementById('studentName').value = '';
+      document.getElementById('studentSkill').value = '';
+    }
+  </script>
+
+</body>
+</html>
